@@ -1,0 +1,16 @@
+kappa = 1/20: F antisymmetric: True; degree of G: 3; repeated roots: False; G(1), G(-1) nonzero: True, True
+  number of roots of G in [-1, 1] (Sturm, exact): 2
+  real point at omega = 0.329089: 4.18629617841
+  real point at omega = 0.086538: 1.23308858869
+  phi = 6/5: zeros 3, poles 3 in the open disc, winding 0 (exact)
+  phi = 12331/10000: zeros 1, poles 3 in the open disc, winding -2 (exact)
+  phi = 20931/5000: zeros 1, poles 3 in the open disc, winding -2 (exact)
+  phi = 5: zeros 3, poles 3 in the open disc, winding 0 (exact)
+kappa = 31/5000: F antisymmetric: True; degree of G: 3; repeated roots: False; G(1), G(-1) nonzero: True, True
+  number of roots of G in [-1, 1] (Sturm, exact): 2
+  real point at omega = 0.380946: 36.4005957127
+  real point at omega = 0.041032: 1.53864005869
+  phi = 3/2: zeros 3, poles 3 in the open disc, winding 0 (exact)
+  phi = 15387/10000: zeros 1, poles 3 in the open disc, winding -2 (exact)
+  phi = 182/5: zeros 1, poles 3 in the open disc, winding -2 (exact)
+  phi = 40: zeros 3, poles 3 in the open disc, winding 0 (exact)

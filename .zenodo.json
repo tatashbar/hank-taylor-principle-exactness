@@ -1,0 +1,26 @@
+{
+  "title": "When is the heterogeneous-agent Taylor principle exact? A frequency-domain condition and a counterexample",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-16",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>Auclert, Rognlie and Straub proposed a Taylor principle for heterogeneous-agent New Keynesian models: the equilibrium is locally determinate exactly when the model's symbol is positive at frequency zero, with a threshold for the inflation coefficient slightly below one. They left it unproved. We give a sufficient condition on one function of frequency: if the phase of the response of asset demand to income relative to its response to the real rate stays in a band set by the Phillips curve, the threshold is exact for every slope of the Phillips curve; without it, the threshold is exact for every slope above a bound computed from that function. In a Bewley economy with income risk and borrowing limits proportional to aggregate income, an identity links the income response to the rate response at every frequency; with log utility and bonds in zero net supply the threshold is exact whenever the natural-rate block is well posed. With wealth in the utility function the threshold is exact when the real rate redistributes no interest income between groups. A two-type example with acyclical risk shows that such redistribution can break it: an interval of coefficients above the threshold gives at least two-dimensional indeterminacy.</p><p>Limits: the analysis is local and uses the winding-number criterion, with winding number zero treated as determinacy; the counterexample is in an economy with wealth in the utility function, not in the standard Bewley economy, so the conjecture of Auclert, Rognlie and Straub for their model is neither proved nor refuted; the positive Bewley result needs log utility, zero net supply, acyclical income risk and a borrowing limit proportional to income; in the example the bounds on the slope and on Delta are computed on a grid and the interval endpoints are given to the digits shown, while the windings at rational coefficients and the number of interval endpoints are exact. The paper builds on the author's earlier paper on the upper end of the determinate set (Too hawkish to exist, https://doi.org/10.5281/zenodo.24953819) and shares with it only the factorization of the symbol.</p><p>The paper, its LaTeX source, the programs (Python 3.11 with numpy, sympy and mpmath) and their saved outputs are in the repository of this record; the file code/README.md gives the command, the run time and the statement supported by each program.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI) and Claude Fable 5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "determinacy",
+    "Taylor principle",
+    "heterogeneous agents",
+    "HANK",
+    "sequence space",
+    "winding number",
+    "redistribution of interest income"
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "1.0"
+}

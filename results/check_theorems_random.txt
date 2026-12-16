@@ -1,0 +1,5 @@
+(1b) Corollary 1(ii): symbols with the sector condition and q(-1)>=0: 755 (332 of them violate (P)); 9979 checks, ARS pattern correct in 9979
+(1c) Proposition 1(i): symbols with q'(1)<0 tested at kappa=-q'(1)/2: 1490; winding below minus winding above phi* equals +1 in 1490
+(1) Theorem 1: symbols with (P) and q(-1)>=0: 106; checks 670; prediction correct in 670
+(2) Theorem 3: 2000 of 2000 random economies satisfy (A), (P) strictly and q(-1)>0; smallest Im q/(|q| sin w) = 9.620e-01
+(3) Proposition 2: Delta_- < 0 < Delta_+ and Im U < 0 in 1500 of 1500 economies; (A) classification agrees in 4742 of 4742; (P) classification agrees in 4742 of 4742

@@ -1,0 +1,913 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem*{assumption}{Assumption A}
+\newtheorem*{condP}{Condition P}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\wind}{wind}
+\DeclareMathOperator{\Imag}{Im}
+\DeclareMathOperator{\Real}{Re}
+\renewcommand{\Im}{\Imag}
+\renewcommand{\Re}{\Real}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={When is the heterogeneous-agent Taylor principle exact? A frequency-domain condition and a counterexample}}
+
+\title{When is the heterogeneous-agent Taylor principle exact?\\ A frequency-domain condition and a counterexample}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Auclert, Rognlie and Straub proposed a Taylor principle for heterogeneous-agent New Keynesian models: the
+equilibrium is locally determinate exactly when the model's symbol is positive at frequency zero, with a
+threshold for the inflation coefficient slightly below one. They left it unproved. We give a
+sufficient condition on one function of frequency: if the phase of the response of asset demand to income relative
+to its response to the real rate stays in a band set by the Phillips curve, the threshold is exact for every slope
+of the Phillips curve; without it, the threshold is exact for every slope above a bound computed from that
+function. In a Bewley economy with income risk and borrowing limits proportional to aggregate income, an identity links the income response to the rate response at every frequency; with log utility
+and bonds in zero net supply the threshold is exact whenever the natural-rate block is well posed. With wealth
+in the utility function the threshold is exact when the real rate redistributes no interest income between groups.
+A two-type example with acyclical risk shows that such redistribution can break it: an interval of
+coefficients above the threshold gives at least two-dimensional indeterminacy.
+\end{abstract}
+
+\noindent\textbf{Keywords:} determinacy; Taylor principle; heterogeneous agents; HANK; sequence space; winding
+number; redistribution of interest income.
+
+\noindent\textbf{JEL codes:} C62, E12, E21, E43, E52.
+
+\section{Introduction}
+
+In the textbook New Keynesian model a Taylor rule gives a locally unique equilibrium when the inflation
+coefficient $\phi$ exceeds one. For heterogeneous-agent (HANK) models, Auclert, Rognlie and Straub
+\cite{ars2023} (hereafter ARS) showed that determinacy can be read off the winding number of the symbol of the
+model's sequence-space Jacobian, and proposed an analytical counterpart of the Taylor principle: the equilibrium is
+determinate exactly when the symbol is positive at frequency zero. In a model with a Phillips curve of slope
+$\kappa$ this is the threshold
+\begin{equation}\label{eq:ars}
+\phi > \phi^*(\kappa) = 1 - \frac{1-\beta}{\kappa}\,\frac{a(1)}{b(1)},
+\end{equation}
+where $a(1)$ and $b(1)$ are the long-run responses of asset demand to after-tax income and to the real rate. ARS
+write that they cannot show that this formula is always the correct Taylor principle, and that they found no
+parameterization where it fails. The revised version \cite{amrs2025} computes the determinacy region numerically
+and neither proves nor refutes the formula. The question is whether a condition at a single frequency can decide a
+property that depends on the whole symbol.
+
+This paper addresses it in three steps. The first is a test on one function. Write $q(z) = (1-\beta z^{-1})a(z)/b(z)$,
+where $a$ and $b$ are the symbols of the responses of asset demand to income and to the real rate (with the fiscal
+adjustment). If the imaginary part of $q$ is nonnegative on the upper half of the unit circle and $q(-1)\ge0$, the
+threshold \eqref{eq:ars} is exact for every slope $\kappa$ (Theorem~\ref{thm:phase}). The condition says that the
+phase of the income response relative to the rate response stays in a band of width $\pi$ set by the Phillips curve.
+A weaker sector condition suffices, and whatever the phase, the threshold is exact for every $\kappa$ above a bound
+computed from $q$ (Corollary~\ref{cor:steep}). Conversely, a negative slope of $\operatorname{Im} q$ at frequency zero,
+or a crossing of the real axis at an interior frequency, makes the threshold wrong for some $\kappa$
+(Proposition~\ref{prop:fail}).
+
+The second step applies the test to two classes of household blocks. In a Bewley economy with constant relative risk
+aversion, income risk proportional to aggregate income and a borrowing limit proportional to income, a scaling
+argument gives an identity between the income response and the two parts of the rate response at every frequency
+(Theorem~\ref{thm:homothetic}); at frequency zero it is the identity $a(1)=B/(Y-T)$ that ARS use to write their
+formula. With log utility and bonds in zero net supply the identity makes $q$ independent of the household block,
+and the threshold, equal to one, is exact for every $\kappa$ whenever the natural-rate block is well posed, at any
+level of gross positions (Corollary~\ref{cor:zeronet}). In multi-type economies with wealth in the utility function
+the symbols are rational and explicit. When the real rate redistributes no interest income between groups that
+differ in the curvature of their wealth demand, the phase condition holds strictly and the threshold is exact
+(Theorem~\ref{thm:noredist}). With two types all symbols depend on holdings through one statistic, which measures
+how much interest income a rise in the rate moves from one type to the other (Proposition~\ref{prop:twotypes}).
+
+The third step is a counterexample. In a two-type economy with wealth in utility, a common discount factor,
+acyclical income, an elasticity of intertemporal substitution of one half and the fiscal rule of
+\cite{amrs2025}, the natural-rate block is well posed and the threshold is about $0.999$ at $\kappa=0.05$. Yet
+every coefficient between $1.233$ and $4.186$ gives winding number $-2$: at least a two-dimensional set of bounded
+equilibria, whatever the correction at the initial date (Proposition~\ref{prop:example}). The windings are computed
+in exact rational arithmetic. The failure comes from the redistribution of interest income from a type whose asset
+demand is very sensitive to the rate to a type whose demand is not; it needs no cyclical income risk and no unusual
+fiscal rule. The example is not a Bewley economy, so it does not refute the conjecture of ARS for their model. It
+shows that positivity at frequency zero is not a general property of household blocks with acyclical risk, and it
+identifies the statistic that the general test has to control.
+
+\textbf{Relation to the author's earlier paper.} In \cite{atashbar2026} the same author studied the upper end of the
+determinate set in HANK models: because $\phi$ enters the symbol affinely, all large coefficients inherit the
+winding number of the economy under strict inflation targeting, and a sign test at frequencies $0$ and $\pi$ shows
+when the determinate set is bounded above. That paper takes the lower threshold as given. The present paper studies
+the lower threshold itself: whether $\phi^*$ is the correct boundary when the natural-rate block is well posed, so
+that there is no upper bound. The two papers share one step, the factorization of the symbol (Lemma~\ref{lem:factor},
+which is Lemma~1 and Proposition~4(1) of \cite{atashbar2026}); the other results are not in that paper.
+
+\textbf{Related literature.} In tractable models in which the household block collapses to one aggregate Euler
+equation, the Taylor principle is a root condition in closed form. Acharya and Dogra \cite{ad2020} show that with
+countercyclical income risk determinacy can fail although $\phi>1$, and derive an income-risk augmented Taylor
+principle; Bilbiie \cite{bilbiie2025} shows that countercyclical inequality makes determinacy with Taylor rules more
+stringent; Ravn and Sterk \cite{rs2021} find that with countercyclical
+unemployment risk the Taylor principle alone does not rule out indeterminacy. Gal\'i, L\'opez-Salido and Vall\'es
+\cite{glv2004} find that rule-of-thumb consumers raise the lower bound on the coefficient, and Bilbiie
+\cite{bilbiie2008} that enough hand-to-mouth households invert the Taylor principle. In these models the failure comes from the cyclicality of income risk or
+from non-participation. The counterexample here has acyclical risk and full participation; what matters is that a
+change in the real rate moves interest income between households whose asset demands respond differently, a channel
+that a single aggregate Euler equation does not contain. Auclert \cite{auclert2019} documents the importance of such
+interest-rate exposure for the transmission of monetary policy.
+
+Hagedorn \cite{hagedorn2023} gives a local determinacy criterion for incomplete-markets models in terms of aggregate
+marginal propensities to consume and asset-demand elasticities, and Hagedorn \cite{hagedorn2016} shows that with
+nominal government bonds the price level can be determinate even under a fixed nominal rate. Angeletos, Lian and
+Wolf \cite{alw2024,alw2024b} study how deficits finance themselves in HANK economies and how they move inflation
+without an active fiscal regime; the fiscal rule here is fixed and the question is the interest-rate rule. Acharya
+and Benhabib \cite{ab2026} and Murakami, Shchapov and Zhang \cite{msz2026} study global determinacy, a different
+solution concept; Rachel and Ravn \cite{rr2025} find that without Ricardian equivalence the Taylor principle is
+neither necessary nor sufficient, depending on fiscal policy. Loisel \cite{loisel2026} uses Rouch\'e's theorem to
+give conditions on the coefficients of policy rules in finite-order linear models, including conditions under which
+the generalized Taylor principle is necessary and locally sufficient; his conditions bound the modulus of a ratio of
+polynomials on the unit circle, whereas Theorem~\ref{thm:phase} restricts the phase of a ratio of symbols, for
+quasi-Toeplitz sequence-space Jacobians. Wealth in the utility function discounts the Euler equation and
+removes the anomalies of the New Keynesian model at the zero lower bound (Michaillat and Saez \cite{ms2021});
+Theorem~\ref{thm:noredist} with one type gives the exact threshold of a representative-agent economy with wealth in
+utility. The scaling argument behind Theorem~\ref{thm:homothetic} is the one Werning
+\cite{werning2015} uses for income risk proportional to aggregate income. The winding-number criterion goes back to
+Onatski \cite{onatski2006}; we use it as ARS and \cite{amrs2025} do, together with standard results on Toeplitz
+operators \cite{gf1974,bs2006}. The sequence-space representation of the household block is that of
+\cite{abrs2021,ars2024}.
+
+Section~\ref{sec:setting} sets out the model and the criterion. Section~\ref{sec:test} gives the general test,
+Section~\ref{sec:bewley} the Bewley identity, Section~\ref{sec:wiu} the economies with wealth in utility and the
+counterexample. Section~\ref{sec:discussion} discusses what is and is not shown.
+
+\section{Setting}\label{sec:setting}
+
+\textbf{Model.} We use the linearized HANK model of \cite{amrs2025}, Section~3.6. Variables are deviations from a
+zero-inflation steady state with gross real rate $R=1+r>1$; after-tax income is normalized to one in the steady
+state. The real rate $r_t = i_t - \pi_{t+1}$ is the ex-ante rate from $t$ to $t+1$; the Phillips curve is
+$\pi_t = \kappa Y_t + \beta\pi_{t+1}$ with $\kappa>0$ and $\beta\in(0,1)$; the rule is $i_t = \phi\pi_t$. The fiscal
+rule keeps debt inclusive of interest, $(1+r_t)B_t$, constant, so $dB_t = -(B/R)\,dr_t$ and taxes, which fall on
+households in proportion to their income, move by $(B/R)\,dr_t$. Let $\mathcal A$ and $\mathcal A_r$ be the
+Jacobians of aggregate household assets with respect to the paths of after-tax income $Z$ and of the real rate. Asset
+market clearing, $\mathcal A\,dZ + \mathcal A_r\,dr = dB$ with $dZ = dY - (B/R)\,dr$, becomes
+\begin{equation}\label{eq:system}
+\mathcal H\, dY = 0,\qquad \mathcal H = \mathcal A + \mathcal B\,(\phi I - F)\,\kappa\,(I-\beta F)^{-1},\qquad
+\mathcal B = \mathcal A_r + \tfrac{B}{R}\,(I - \mathcal A),
+\end{equation}
+where $F$ is the lead operator; shocks add a forcing term on the right. With taxes and debt that do not respond to
+the rate, as in \cite{ars2023}, $\mathcal B = \mathcal A_r$. Every result of Section~\ref{sec:test} holds for any
+$\mathcal B$.
+
+\textbf{Symbols.} An operator $J$ on sequences indexed by $t\ge0$ is quasi-Toeplitz if $J = T(j) + K$ with $K$
+compact and $T(j)$ the Toeplitz operator with entries $j_{t-s}$. Its symbol is $j(z) = \sum_k j_k z^k$ on the unit
+circle, with $k = t-s$: a lag has symbol $z$ and the lead $F$ has symbol $z^{-1}$. \cite{amrs2025} show that the Jacobians of
+stationary heterogeneous-agent blocks are quasi-Toeplitz with absolutely summable coefficients. Products of such
+operators are quasi-Toeplitz with the product symbol \cite{bs2006}. Write $a$ and $b$ for the symbols of
+$\mathcal A$ and $\mathcal B$. The symbol of $\mathcal H$ is
+\begin{equation}\label{eq:theta}
+\theta_{\phi,\kappa}(z) = a(z) + b(z)\,(\phi - z^{-1})\,\frac{\kappa}{1-\beta z^{-1}} .
+\end{equation}
+For a continuous function $f$ that does not vanish on the unit circle, $\wind f$ is the winding number of the curve
+$\omega\mapsto f(e^{i\omega})$, $\omega\in[0,2\pi]$, around $0$.
+
+\textbf{Criterion.} If $\theta$ does not vanish on the circle, $\mathcal H$ is a Fredholm operator on square-summable
+sequences with index $-\wind\theta$ \cite{gf1974,bs2006}. Following ARS and \cite{amrs2025}, we call $\phi$
+\emph{determinate} (at a given $\kappa$) if $\theta_{\phi,\kappa}$ does not vanish on the circle and
+$\wind\theta_{\phi,\kappa}=0$; this is index zero, and ARS treat it as unique solvability, which holds unless the
+compact part is special. The negative conclusions below do not depend on that convention. If $\wind\theta = w<0$,
+the index is $|w|$, so the kernel of $\mathcal H$ has dimension at least $|w|$ for every compact correction: there
+are at least $|w|$ independent bounded solutions with no shock, and the equilibrium is indeterminate. If $w>0$, the
+range has codimension at least $w$, so for some square-summable shocks no square-summable equilibrium exists. ARS and
+\cite{amrs2025} state the criterion for bounded sequences; the lead operator, with symbol $z^{-1}$, winding $-1$ and
+kernel spanned by the first unit vector, fixes the sign convention.
+
+\textbf{The threshold.} Since $\theta(1) = a(1) + b(1)(\phi-1)\kappa/(1-\beta)$, when $b(1)>0$ the condition
+$\theta(1)>0$ is $\phi>\phi^*(\kappa)$ with $\phi^*$ as in \eqref{eq:ars}. ARS's equation (28) writes $B/(Y-T)$
+in place of $a(1)$; the two agree under acyclical income risk (their equation (23), and Theorem~\ref{thm:homothetic}
+below at $z=1$). We say that the formula is \emph{exact at $\kappa$} if, for every $\phi>-1$ with $\phi\ne\phi^*(\kappa)$,
+$\phi$ is determinate if and only if $\phi>\phi^*(\kappa)$. Coefficients below $-1$ play no role in what follows.
+
+\begin{assumption}
+$a$ and $b$ have real coefficients with $\sum_k (1+|k|)(|a_k|+|b_k|)<\infty$; $b$ does not vanish on the unit circle;
+$\wind b = 0$; and $b(1)>0$.
+\end{assumption}
+
+The condition $\wind b=0$ says that the natural-rate block is well posed: up to the factor $\kappa/(1-\beta z^{-1})$,
+which does not wind, $b$ is the symbol of the economy under strict inflation targeting, and $\wind b=0$ is the
+condition under which every large $\phi$ is determinate \cite{atashbar2026}. \cite{amrs2025} report that it holds in
+their calibration. The ARS formula is a statement about economies in this domain, and so are the results below.
+
+\section{A test on one function}\label{sec:test}
+
+Under Assumption~A define on the circle
+\begin{equation}\label{eq:q}
+q(z) = \frac{(1-\beta z^{-1})\,a(z)}{b(z)},\qquad p_\kappa(z) = z^{-1} - \frac{q(z)}{\kappa},
+\end{equation}
+and let $\Gamma_\kappa$ be the closed curve $\omega\mapsto p_\kappa(e^{i\omega})$. The function $q$ has real
+coefficients, so $q(1)$ and $q(-1)$ are real, and $q$ is continuously differentiable on the circle because $a$ and $b$
+are. Write $q'(1)$ for the derivative $\frac{d}{d\omega}\Im q(e^{i\omega})$ at $\omega=0$; when $q$ is a Laurent
+series with $\sum|k||q_k|<\infty$ it equals $\sum_k k q_k$, the derivative of $q$ at $z=1$. Two real points of
+$\Gamma_\kappa$ are always present: $p_\kappa(1) = 1 - q(1)/\kappa = \phi^*(\kappa)$, because $q(1) =
+(1-\beta)a(1)/b(1)$, and $p_\kappa(-1) = -1 - q(-1)/\kappa =: \phi_\pi(\kappa)$.
+
+\begin{lemma}[Factorization]\label{lem:factor}
+Assume that $b$ does not vanish on the circle. Then $\theta_{\phi,\kappa}(z) = \kappa\, b(z)\,(1-\beta z^{-1})^{-1}\,
+[\phi - p_\kappa(z)]$. Hence $\theta_{\phi,\kappa}$ vanishes somewhere on the circle if and only if $\phi$ lies on
+$\Gamma_\kappa$, and otherwise $\wind\theta_{\phi,\kappa} = \wind b + n(\Gamma_\kappa,\phi)$, where
+$n(\Gamma_\kappa,\phi)$ is the winding number of $\Gamma_\kappa$ around $\phi$. Moreover
+\begin{equation}\label{eq:halfturn}
+n(\Gamma_\kappa,\phi) = \frac1\pi\,\Big[\text{change of a continuous argument of } p_\kappa(e^{i\omega})-\phi \text{ for }
+\omega\in[0,\pi]\Big].
+\end{equation}
+The real points of $\Gamma_\kappa$ are $\phi^*(\kappa)$, $\phi_\pi(\kappa)$ and the numbers
+$\cos\omega - \Re q(e^{i\omega})/\kappa$ at the frequencies $\omega\in(0,\pi)$ with
+$\kappa\sin\omega + \Im q(e^{i\omega}) = 0$.
+\end{lemma}
+
+\begin{proof}
+Expanding the right side gives $a + b(\phi - z^{-1})\kappa/(1-\beta z^{-1})$. On the circle
+$|\beta z^{-1}|=\beta<1$, so $1-\beta z^{-1}$ lies in the disc of radius $\beta$ around $1$ and has winding number
+zero; $\kappa$ is a positive constant; winding numbers of products add. Since $p_\kappa$ has real coefficients,
+$p_\kappa(e^{i(2\pi-\omega)}) = \overline{p_\kappa(e^{i\omega})}$, and $\phi$ is real, so on $[\pi,2\pi]$ the curve
+$p_\kappa-\phi$ retraces the conjugate of its path on $[0,\pi]$ backwards; its change of argument there equals the
+change on $[0,\pi]$, which gives \eqref{eq:halfturn}. Finally $\Im p_\kappa(e^{i\omega}) = -\sin\omega -
+\Im q(e^{i\omega})/\kappa$ and $\Re p_\kappa(e^{i\omega}) = \cos\omega - \Re q(e^{i\omega})/\kappa$.
+\end{proof}
+
+\begin{condP}
+$\Im q(e^{i\omega})\ge0$ for every $\omega\in(0,\pi)$.
+\end{condP}
+
+Writing $\delta(\omega) = \arg(1-\beta e^{-i\omega})\in(0,\pi/2)$, Condition~P says that
+$\arg\big(a(e^{i\omega})/b(e^{i\omega})\big)\in[-\delta(\omega),\,\pi-\delta(\omega)]$ wherever $a\neq0$: the phase of
+the income response relative to the rate response must stay in a band of width $\pi$ whose position is set by the
+Phillips curve.
+
+\begin{theorem}[Phase condition]\label{thm:phase}
+Assume A and Condition~P. Then for every $\kappa>0$ the only real points of $\Gamma_\kappa$ are $\phi^*(\kappa)$ and
+$\phi_\pi(\kappa)$, and for every real $\phi$ different from both,
+\[
+\wind\theta_{\phi,\kappa} = \begin{cases} -1 & \text{if } \phi_\pi(\kappa)<\phi<\phi^*(\kappa),\\
++1 & \text{if } \phi^*(\kappa)<\phi<\phi_\pi(\kappa),\\ 0 & \text{otherwise.}\end{cases}
+\]
+If in addition $q(-1)\ge0$, then $\phi_\pi(\kappa)\le-1$, and for every $\kappa>0$ the formula is exact: for every
+$\phi>-1$ with $\phi\neq\phi^*(\kappa)$, $\wind\theta_{\phi,\kappa}=0$ if $\phi>\phi^*(\kappa)$ and
+$\wind\theta_{\phi,\kappa}=-1$ if $\phi<\phi^*(\kappa)$.
+\end{theorem}
+
+\begin{proof}
+For $\omega\in(0,\pi)$, $\Im p_\kappa(e^{i\omega}) = -\sin\omega - \Im q(e^{i\omega})/\kappa<0$, because
+$\sin\omega>0$ and $\Im q\ge0$. So $g(\omega) = p_\kappa(e^{i\omega})-\phi$ lies in the open lower half-plane for
+$\omega\in(0,\pi)$, and by Lemma~\ref{lem:factor} the only real points of $\Gamma_\kappa$ are those at $\omega=0$ and
+$\omega=\pi$. On the closed lower half-plane without $0$ the argument with values in $[-\pi,0]$ is continuous, so the
+change of argument of $g$ on $[0,\pi]$ is its value at $\pi$ minus its value at $0$, where a positive real number has
+argument $0$ and a negative one $-\pi$. With $g(0) = \phi^*-\phi$ and $g(\pi) = \phi_\pi-\phi$: if both have the same
+sign the change is $0$; if $\phi_\pi<\phi<\phi^*$ it is $-\pi-0=-\pi$; if $\phi^*<\phi<\phi_\pi$ it is $0-(-\pi)=\pi$.
+By \eqref{eq:halfturn} and $\wind b=0$ this is the stated pattern. If $q(-1)\ge0$, then $\phi_\pi = -1 - q(-1)/\kappa
+\le-1$, so every $\phi>-1$ lies above $\phi_\pi$ and the pattern reduces to the last statement.
+\end{proof}
+
+Since $b(1)>0$, the statement $\phi>\phi^*$ is the same as $\theta(1)>0$. Condition~P is sufficient, not necessary;
+the next result weakens it and adds a bound that needs no condition on the phase.
+
+\begin{corollary}[Steep Phillips curves and a sector condition]\label{cor:steep}
+Assume A and $q(-1)\ge0$.
+\begin{enumerate}
+\item[(i)] $\bar\kappa = \max\{0,\ \sup_{\omega\in(0,\pi)} -\Im q(e^{i\omega})/\sin\omega\}$ is finite, and the
+formula is exact at every $\kappa>\bar\kappa$.
+\item[(ii)] Suppose that $\Im[(1+e^{i\omega})\,q(e^{i\omega})]\ge0$ at every $\omega\in(0,\pi)$ at which
+$\Im q(e^{i\omega})<0$; equivalently, $\arg q(e^{i\omega})\in[-\omega/2,\pi]$ wherever $q(e^{i\omega})\ne0$. Then the
+formula is exact at every $\kappa>0$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) $\Im q(e^{i\omega})$ is continuously differentiable, odd in $\omega$ and zero at $0$ and $\pi$, so
+$\Im q(e^{i\omega})/\sin\omega$ is bounded on $(0,\pi)$. For $\kappa>\bar\kappa$, $\Im p_\kappa(e^{i\omega}) =
+-\sin\omega\,[1+\Im q/(\kappa\sin\omega)]<0$ on $(0,\pi)$, and the proof of Theorem~\ref{thm:phase} applies word for
+word.
+
+(ii) By Lemma~\ref{lem:factor}, a real point of $\Gamma_\kappa$ at $\omega\in(0,\pi)$ requires $\Im q(e^{i\omega}) =
+-\kappa\sin\omega<0$, and it is then $x(\omega) = \cos\omega + \sin\omega\,\Re q/\Im q$. Multiplying by $\Im q<0$,
+$x(\omega)\le-1$ is equivalent to $(1+\cos\omega)\Im q + \sin\omega\Re q\ge0$, which is $\Im[(1+e^{i\omega})q]\ge0$.
+(Since $1+e^{i\omega} = 2\cos(\omega/2)e^{i\omega/2}$, this is $\arg q\in[-\omega/2,\pi-\omega/2]$, and together with
+the points where $\Im q\ge0$ it gives $\arg q\in[-\omega/2,\pi]$.) So every real point of $\Gamma_\kappa$ other than
+$\phi^*$ is at most $-1$: the interior ones by hypothesis and $\phi_\pi$ because $q(-1)\ge0$.
+
+Fix $\kappa>0$ and $\phi>-1$, $\phi\ne\phi^*$, and let $g(\omega) = p_\kappa(e^{i\omega})-\phi$. For
+$\omega\in(0,\pi]$, $g(\omega)$ is never a nonnegative real number. On $\mathbb C\setminus[0,\infty)$ take the
+argument with values in $(0,2\pi)$; it is continuous, and at $\omega=\pi$ it equals $\pi$. If $\phi>\phi^*$, then
+$g(0)<0$ as well, the argument is $\pi$ at both ends, and $n(\Gamma_\kappa,\phi)=0$. If $\phi<\phi^*$, then
+$g(0)>0$ and the change of argument on $[0,\pi]$ is $\pi-2\pi=-\pi$ if $g$ enters the lower half-plane as $\omega$
+leaves $0$, and $\pi-0=\pi$ if it enters the upper half-plane. Now $\Im g(\omega) = -(1+q'(1)/\kappa)\,\omega +
+o(\omega)$. If $\kappa + q'(1)>0$, $g$ enters the lower half-plane and $n=-1$, as required. Suppose
+$\kappa+q'(1)\le0$. Then $q'(1)<0$, so $\Im q<0$ on some interval $(0,\epsilon)$, and there
+$x(\omega)\le-1$ by the first step; as $\omega\downarrow0$, $x(\omega)\to1+q(1)/q'(1)$, so $q(1)/q'(1)\le-2$, that
+is $q(1)\ge-2q'(1)\ge2\kappa$, and $\phi^*=1-q(1)/\kappa\le-1<\phi$, a contradiction. So for $-1<\phi<\phi^*$ the
+winding number is $-1$, and for $\phi>\phi^*$ it is $0$.
+\end{proof}
+
+Part (i) says that failures of the formula need a flat Phillips curve. Part (ii) allows $\Im q$ to be negative, as
+long as $q$ stays within an angle $\omega/2$ below the real axis.
+
+\begin{proposition}[Two ways in which the formula fails]\label{prop:fail}
+Assume A.
+\begin{enumerate}
+\item[(i)] (Low frequencies.) If $q'(1)<0$, then for every $\kappa\in(0,-q'(1))$ such that $\phi^*(\kappa)>-1$ and
+$\phi^*(\kappa)$ is not a real point of $\Gamma_\kappa$ at any $\omega\in(0,\pi]$,
+\[
+\wind\theta_{\phi^*-\delta,\kappa} - \wind\theta_{\phi^*+\delta,\kappa} = +1
+\]
+for all small $\delta>0$, whereas exactness requires $-1$. Hence the winding number differs from the pattern of
+Theorem~\ref{thm:phase} on at least one side of $\phi^*$, arbitrarily close to it; the classification of determinacy
+is wrong there unless the winding number is $+1$ just below $\phi^*$ and $0$ just above.
+\item[(ii)] (Interior crossings.) Suppose that at some $\kappa>0$ the curve $\Gamma_\kappa$ meets the real axis at a
+point $x_0>\max\{\phi^*(\kappa),-1\}$ at exactly one frequency $\omega_0$ of $[0,\pi]$, with $\omega_0\in(0,\pi)$
+(so $x_0\neq\phi_\pi(\kappa)$), and that
+$\frac{d}{d\omega}\Im p_\kappa(e^{i\omega})\neq0$ at $\omega_0$. Then the winding number of $\theta_{\phi,\kappa}$
+jumps by $\pm2$ as $\phi$ crosses $x_0$, so on one side of $x_0$ there are coefficients $\phi>\phi^*$, arbitrarily
+close to $x_0$, that are not determinate. The formula is not exact at $\kappa$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $\Im g = \Im p_\kappa$ does not depend on $\phi$ and $\Im p_\kappa(e^{i\omega}) = -(1+q'(1)/\kappa)\omega
++ o(\omega)$ with $1+q'(1)/\kappa<0$, there is $\omega_1>0$ with $\Im p_\kappa>0$ on $(0,\omega_1]$. Because
+$\phi^*$ is not a real point of $\Gamma_\kappa$ at any $\omega\in(0,\pi]$, the curve $p_\kappa(e^{i\omega})$,
+$\omega\in[\omega_1,\pi]$, stays at a positive distance from $\phi^*$; so as $\delta\to0$ the change of argument of
+$g$ on $[\omega_1,\pi]$ at $\phi=\phi^*-\delta$ and at $\phi=\phi^*+\delta$ differ by $o(1)$. On $[0,\omega_1]$, $g$
+starts on the real axis and then stays in the open upper half-plane, where the argument in $(0,\pi)$ is continuous: for
+$\phi=\phi^*-\delta$ it starts at a positive number, with argument $0$, and for $\phi=\phi^*+\delta$ at a negative
+number, with argument $\pi$, and at $\omega_1$ the two arguments differ by $o(1)$. So the two total changes of argument
+on $[0,\pi]$ differ by $\pi+o(1)$. By \eqref{eq:halfturn} the difference of the two winding numbers, an integer,
+is $1+o(1)$, hence $n(\Gamma_\kappa,\phi^*-\delta) - n(\Gamma_\kappa,\phi^*+\delta) = 1$ for small $\delta$. Exactness would
+require the values $-1$ below and $0$ above.
+
+(ii) The same local argument at $\omega_0$: near $\omega_0$ the curve $g$ crosses the real axis transversally, and as
+$\phi$ moves across $x_0$ the point where it crosses changes from the positive to the negative half-axis, which
+changes the argument of $g$ on a small interval around $\omega_0$ by $\pm2\pi$ relative to the rest of $[0,\pi]$,
+where nothing changes. By \eqref{eq:halfturn} the winding number jumps by $\pm2$. Since $x_0>\phi^*$, the formula
+predicts determinacy on both sides of $x_0$, but the winding number cannot be $0$ on both.
+\end{proof}
+
+In part (ii) the crossing at $\omega_0$ and its mirror image at $2\pi-\omega_0$ move in the same direction, which is
+why the jump is two. Proposition~\ref{prop:example} below gives a case in which the winding number is $-2$ on a whole
+interval above $\phi^*$; there $q'(1)>0$, so part (i) is silent and the failure comes from part (ii).
+
+\section{Bewley households with income-proportional risk}\label{sec:bewley}
+
+\textbf{Setting (H).} A continuum of households with constant relative risk aversion $\rho=1/\psi$ ($\psi$ is the
+elasticity of intertemporal substitution) and discount factor $\beta_h$ face an idiosyncratic Markov state $s$ with
+stationary transition law. After-tax income is $e(s)Z_t$, where $Z_t$ is aggregate after-tax income, so income risk is
+acyclical. Assets satisfy $a_t\ge-\lambda Z_t$ with $\lambda\ge0$: the borrowing limit is proportional to income
+and includes the zero limit. To separate the two roles of the real rate, let $R^E_t$ be the rate in the Euler equation
+and $R^B_t$ the return on assets held from $t$ to $t+1$; the household's optimality conditions are
+\[
+c_t + a_t = R^B_{t-1}a_{t-1} + e(s_t)Z_t,\qquad c_t^{-\rho}\ \ge\ \beta_h R^E_t\,\mathbb E_t c_{t+1}^{-\rho},
+\]
+with equality when $a_t>-\lambda Z_t$, and the transversality condition. We assume, as is standard for this concave
+problem, that these conditions have a unique solution and characterize the optimal plan, and, as ARS do, that the
+aggregate asset Jacobians are quasi-Toeplitz with coefficients summable with weight $1+|k|$. Let $e(z)$ and $h(z)$ be
+the symbols of the response of aggregate assets to $R^E$ (substitution, holding the return fixed) and to $R^B$ (the
+return on wealth, which moves interest income between savers and borrowers). A change in the real rate moves both,
+so $a_r = e + h$. Let $A$ be steady-state assets.
+
+\begin{theorem}[Homothetic identity]\label{thm:homothetic}
+Under (H), at any steady-state level of assets $A$,
+\[
+a(z) = A + R\,(1-z^{-1})\,[\rho\,e(z) + h(z)] = A + R\,(1-z^{-1})\,[\rho\,a_r(z) + (1-\rho)\,h(z)].
+\]
+With log utility, $a(z) = A + R(1-z^{-1})a_r(z)$.
+\end{theorem}
+
+\begin{proof}
+Take paths of $Z$, $R^E$ and $R^B$ equal to the steady state ($Z=1$) before date $0$ and converging to it. Divide the
+budget at $t$ by $Z_t$ and write $\hat c_t = c_t/Z_t$, $\hat a_t = a_t/Z_t$:
+\[
+\hat c_t + \hat a_t = \Big(R^B_{t-1}\frac{Z_{t-1}}{Z_t}\Big)\hat a_{t-1} + e(s_t),\qquad \hat a_t\ge-\lambda,
+\qquad \hat c_t^{-\rho}\ \ge\ \Big(R^E_t\Big(\frac{Z_{t+1}}{Z_t}\Big)^{-\rho}\Big)\beta_h\,\mathbb E_t\hat c_{t+1}^{-\rho},
+\]
+with equality when $\hat a_t>-\lambda$; the initial assets $\hat a_{-1}=a_{-1}$ are unchanged because $Z_{-1}=1$, and
+the transversality condition is unchanged because $Z_t\to1$. These are the optimality conditions of the same household facing income
+$e(s)$, the return $\hat R^B_t = R^B_tZ_t/Z_{t+1}$ and the Euler rate $\hat R^E_t = R^E_t(Z_{t+1}/Z_t)^{-\rho}$. By
+uniqueness, $a_t = Z_t\hat a_t$ household by household. The distribution of normalized wealth evolves with the
+normalized policies and the same Markov chain from the same initial distribution, so aggregate assets are
+$A_t = Z_t\hat A_t$, where $\hat A$ is the aggregate asset path of the block at prices $(\hat R^E,\hat R^B)$ and
+income one. Linearizing around the steady state, $dA_t = A\,dZ_t + d\hat A_t$, with
+$d\hat R^E_t = dR^E_t - \rho R\,(dZ_{t+1}-dZ_t)$ and $d\hat R^B_t = dR^B_t - R\,(dZ_{t+1}-dZ_t)$. With
+$dR^E = dR^B = 0$, the response to $Z$ is $A\,I - R\,(\rho\mathcal E + \mathcal H_B)(F-I)$, where $\mathcal E$ and
+$\mathcal H_B$ are the Jacobians with respect to $R^E$ and $R^B$. Its symbol is $A + R(1-z^{-1})(\rho e + h)$. (The
+normalized return on the initial assets, $\hat R^B_{-1} = R^B_{-1}/Z_0$, also moves with $dZ_0$; this adds an operator
+of rank one, which is compact and leaves the symbol unchanged.) The second form uses $e = a_r - h$.
+\end{proof}
+
+At $z=1$ the identity is $a(1) = A$, which is equation (23) of ARS and the reason why their formula (28) can be
+written with $B/(Y-T)$. The theorem extends it to every frequency. It holds for the exact household block; with a
+borrowing limit fixed in levels it gains a term for the tightening of the limit and is no longer exact. We checked it
+in a three-state Bewley block solved on a grid, with Jacobians computed from full nonlinear transition paths: the
+largest gap between the two sides, over the coefficients with $|k|\le100$, falls from $1.4\times10^{-4}$ to
+$2.9\times10^{-5}$ as the grid grows from $200$ to $800$ points for $\rho=2$, against coefficients of size $0.47$
+(Appendix~\ref{app:comp}).
+
+\begin{corollary}[Bonds in zero net supply]\label{cor:zeronet}
+Assume (H) with $\lambda>0$ and $A=B=0$, so that $b = a_r$ under either fiscal rule, and suppose that $a_r$ does not
+vanish on the circle. Let $m = h/a_r$, the share of the return-on-wealth channel in the rate response, and
+$\sigma(z) = (1-z^{-1})(1-\beta z^{-1})$.
+\begin{enumerate}
+\item[(i)] $q(z) = R\,\sigma(z)\,[\rho + (1-\rho)m(z)]$. In particular $q(1)=0$, so $\phi^*(\kappa) = 1$ for every
+$\kappa$.
+\item[(ii)] (Log utility.) For every $\kappa>0$ and every $\phi>-1$ with $\phi\neq1$, $\wind\theta_{\phi,\kappa} =
+\wind a_r$ if $\phi>1$ and $\wind\theta_{\phi,\kappa} = \wind a_r - 1$ if $\phi<1$. Hence the formula is exact at
+every $\kappa$ if and only if $\wind a_r = 0$, whatever the gross positions, the income process and $\lambda$. If
+$\wind a_r = w\ne0$, every $\phi>1$ is misclassified, and if $w=1$ so is every $\phi\in(-1,1)$.
+\item[(iii)] (Any elasticity.) Condition~P holds if and only if $(1-\psi)\,\mu(\omega)\le1$ for every
+$\omega\in(0,\pi)$, where $\mu(\omega) = \Im[\sigma m](e^{i\omega})/\Im\sigma(e^{i\omega})$ and
+$\Im\sigma(e^{i\omega}) = \sin\omega\,(1+\beta-2\beta\cos\omega)>0$; and $q(-1) = 2\rho R(1+\beta)[1-(1-\psi)m(-1)]$.
+So under Assumption~A the formula is exact at every $\kappa$ if $(1-\psi)\mu\le1$ on $(0,\pi)$ and
+$(1-\psi)m(-1)\le1$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) With $A=0$, Theorem~\ref{thm:homothetic} gives $a = R(1-z^{-1})[\rho a_r + (1-\rho)h]$; divide by $a_r$ and
+multiply by $1-\beta z^{-1}$. (ii) With $\rho=1$, $q = R\sigma$ and
+\[
+\theta_{\phi,\kappa} = \frac{a_r(z)}{1-\beta z^{-1}}\,\big[R\sigma(z) + \kappa(\phi - z^{-1})\big]
+= \frac{a_r(z)}{1-\beta z^{-1}}\,\frac{Q(z)}{z^2},\qquad
+Q(z) = (R+\kappa\phi)z^2 - (R+R\beta+\kappa)z + R\beta .
+\]
+So $\wind\theta = \wind a_r + N - 2$, where $N$ is the number of roots of $Q$ in the open unit disc, provided $Q$ has
+no root on the circle. We have $Q(0) = R\beta>0$, $Q(1) = \kappa(\phi-1)$ and $Q(-1) = 2R(1+\beta) + \kappa(1+\phi)>0$
+for $\phi>-1$, and on $(0,\pi)$, $\Im[Q(e^{i\omega})e^{-2i\omega}] = \sin\omega\,(R + R\beta + \kappa -
+2R\beta\cos\omega)>0$, so $Q$ has no root on the circle when $\phi\neq1$. If $\phi>1$, the leading coefficient
+exceeds $R>R\beta = Q(0)$ and $Q(\pm1)>0$, so by the conditions of Schur and Cohn (Jury) for quadratics both roots are
+in the disc: $N=2$. If $\phi<1$ and $R+\kappa\phi>0$, then $Q(0)>0>Q(1)$ gives one root in $(0,1)$ and, the leading
+coefficient being positive, one above $1$: $N=1$. If $R+\kappa\phi<0$, then $Q(0)>0>Q(1)$ and $Q(-1)>0$ give one root
+in $(0,1)$ and one below $-1$: $N=1$; if $R+\kappa\phi=0$, $Q$ is linear with its root in $(0,1)$ and
+$\wind(Q/z^2) = -1$ again. (iii) $\Im q = R[\rho\Im\sigma + (1-\rho)\Im(\sigma m)]$; divide by $\rho R\,\Im\sigma>0$
+and use $(1-\rho)/\rho = \psi-1$. At $z=-1$, $\sigma(-1) = 2(1+\beta)$ and $m(-1)$ is real.
+\end{proof}
+
+With log utility the household block enters $q$ only through $A$ and $b$, and with bonds in zero net supply not at
+all; the formula is then exact exactly on the domain in which ARS state it. Away from log utility, the redistribution
+of interest income enters Condition~P through $(1-\psi)\mu$: it vanishes at $\psi=1$ and is amplified by a low
+elasticity of intertemporal substitution. The corollary does not cover economies with positive net supply; for them
+Theorem~\ref{thm:homothetic} reduces $q$ to an expression in $A$ and $b$, but we have not found conditions on
+primitives that sign it.
+
+\section{Households with wealth in the utility function}\label{sec:wiu}
+
+\textbf{Setting (W).} There are $n$ types of households, type $i$ with mass $m_i$, share $s_i$ of after-tax income,
+steady-state assets $A_i$ (positive or negative) and consumption $c_i = s_i/m_i + rA_i>0$. Each maximizes
+$\sum_t\beta_h^t[u(c_t) + v_i(a_t)]$, where $u$ has constant elasticity of intertemporal substitution $\psi$, $v_i$ is
+increasing and concave, and the discount factor $\beta_h$ is common with $a_1 := \beta_hR<1$. In the steady state
+$u'(c_i)(1-\beta_hR) = v_i'(A_i)$. Linearizing the Euler equation $u'(c_t) = \beta_hR_tu'(c_{t+1}) + v_i'(a_t)$ and the
+budget $c_t + a_t = R_{t-1}a_{t-1} + (s_i/m_i)Z_t$ gives, with $\hat c = dc/c_i$,
+\[
+\hat c_t = a_1\hat c_{t+1} - \psi\beta_h\,dr_t + \frac{\varepsilon_i}{c_i}\,da_t,\qquad
+c_i\hat c_t + da_t = R\,da_{t-1} + A_i\,dr_{t-1} + \frac{s_i}{m_i}\,dZ_t,
+\]
+where $\varepsilon_i = -\psi c_iv_i''(A_i)/u'(c_i)>0$ measures the curvature of the demand for wealth. We assume
+$\varepsilon_i>\varepsilon_0 := r(1-a_1)$, which makes each type's linear system a saddle with one stable root. The
+fiscal rule is that of Section~\ref{sec:setting}, with $B = \sum_im_iA_i\ge0$. Let $d_i = s_iB - m_iA_i$ be type $i$'s
+shortfall of bonds relative to its income share ($\sum_id_i = 0$), $C = 1 + rB$, and
+\[
+v(z) = (Rz-1)(1-a_1z^{-1}),\quad u(z) = \sum_i\frac{s_i}{v(z)-\varepsilon_i},\quad w(z) = \sum_i\frac{d_i}{v(z)-\varepsilon_i},
+\quad \tilde\beta = \beta_h(1 + r(1-\psi)).
+\]
+
+\begin{lemma}[Closed forms]\label{lem:closed}
+Under (W) the household Jacobians are quasi-Toeplitz, with geometrically decaying coefficients and symbols
+\begin{gather*}
+a = -(1-a_1z^{-1})\,u,\qquad a_r = -\sum_im_i\frac{A_i(z-a_1)+\psi\beta_hc_i}{v-\varepsilon_i},\\
+b = -u\,D_0 + (z-\tilde\beta)\,w,\qquad D_0 = \psi\beta_hC + \tfrac BR\big(v - u^{-1}\big).
+\end{gather*}
+On the unit circle $\Re(v-\varepsilon_i)\le\varepsilon_0-\varepsilon_i<0$, so $u$ does not vanish and $\wind u = 0$.
+\end{lemma}
+
+\begin{proof}
+Let $z$ act as the lag. The Euler equation gives $\hat c(1-a_1z^{-1}) = -\psi\beta_h\,dr + (\varepsilon_i/c_i)da$;
+substituting into the budget multiplied by $1-a_1z^{-1}$ and using $(1-Rz)(1-a_1z^{-1}) = -v$ gives
+$da\,(v-\varepsilon_i) = -(1-a_1z^{-1})(s_i/m_i)dZ - [(1-a_1z^{-1})A_iz + \psi\beta_hc_i]\,dr$, which yields the
+type's symbols after division by $v-\varepsilon_i$ ($(1-a_1z^{-1})z = z-a_1$). Now $z(v-\varepsilon_i) = P_i(z) =
+Rz^2 - (1+a_1R+\varepsilon_i)z + a_1$ with $P_i(0) = a_1>0$ and $P_i(1) = \varepsilon_0-\varepsilon_i<0$, so $P_i$
+has one root in $(0,1)$ and one above $1$. The Laurent expansion of $1/(v-\varepsilon_i)$ on the circle therefore has
+geometrically decaying coefficients, and it describes the unique bounded solution of the type's saddle system; with
+a fixed initial asset position the Jacobian differs from the Toeplitz operator by a term whose entries decay
+geometrically in $t+s$, which is compact. Summing over types with $m_ic_i = s_iC - rd_i$, $m_iA_i = s_iB-d_i$ and
+$a_1 - \psi\beta_hr = \tilde\beta$ gives $a_r = -u[B(z-a_1) + \psi\beta_hC] + (z-\tilde\beta)w$, and
+$b = a_r + (B/R)(1-a)$ simplifies, by $-uB(z-a_1) + (B/R)(1-a_1z^{-1})u = -(B/R)uv$, to the stated form. Finally
+$\Re v(e^{i\omega}) = (R+a_1)\cos\omega - (1+a_1R)\le(R-1)(1-a_1) = \varepsilon_0$, so each $v-\varepsilon_i$ and
+hence each $1/(v-\varepsilon_i)$ lies in the open left half-plane, and so does $u$.
+\end{proof}
+
+A direct time-domain solution of the linear model, which uses no closed form, reproduces these symbols to a relative
+error of $8\times10^{-13}$ in $13$ economies with one to three types (Appendix~\ref{app:comp}).
+
+\begin{theorem}[No redistribution of interest income]\label{thm:noredist}
+Assume (W), $B\ge0$, $\beta\le1/R$, and $w\equiv0$; the last holds if every type holds bonds in proportion to its
+income share ($d_i=0$), or if all types have the same curvature $\varepsilon_i$, or, more generally, if for each value
+of the curvature the types with that value together hold bonds in proportion to their joint income share. Then
+Assumption~A holds, Condition~P holds strictly, $q(-1)>0$, and the formula is exact at every $\kappa>0$. More
+precisely, for $\omega\in(0,\pi)$,
+\[
+\arg(1-\beta e^{-i\omega}) + \arg(1-a_1e^{-i\omega})\ \le\ \arg q(e^{i\omega})\ <\ \pi-\omega .
+\]
+\end{theorem}
+
+\begin{proof}
+With $w=0$, $b = -uD_0$ and $q = T/D_0$ with $T(z) = (1-\beta z^{-1})(1-a_1z^{-1})$.
+
+\emph{Step 1 (a cone).} Fix $\omega\in(0,\pi)$ and $z=e^{i\omega}$. Then $\Im v = (R-a_1)\sin\omega>0$. Let
+$W = \{x\in\mathbb C:\Im x\ge\Im v,\ \Im(x\bar v)\ge0\}$. Writing $x = \xi v-\alpha$ with real $\xi,\alpha$, which is
+possible because $1$ and $v$ are linearly independent over the reals, the two inequalities are $\xi\ge1$ and
+$\alpha\ge0$; so $x\in W$ if and only if $v - x = \alpha - \gamma v$ with $\alpha,\gamma\ge0$. Each $v-\varepsilon_i$
+lies in $W$ ($\gamma=0$, $\alpha=\varepsilon_i$). The map $x\mapsto1/x$ sends the half-plane $\{\Im x\ge\Im v\}$,
+which does not contain $0$, onto a closed disc tangent to the real axis at $0$, without the point $0$, and the
+half-plane $\{\Im(x\bar v)\ge0\}$, whose boundary passes through $0$, onto a closed half-plane whose boundary passes
+through $0$, without $0$. So $1/W$ is a convex set without the point $0$, and all its points have negative imaginary
+part. The convex combination $u = \sum_is_i/(v-\varepsilon_i)$ has negative imaginary part, so $u\ne0$ and
+$u\in1/W$; hence $M = 1/u\in W$ and $h := v - M = \alpha-\gamma v$ with $\alpha,\gamma\ge0$.
+
+\emph{Step 2 (the phase).} $D_0 = \psi\beta_hC + (B/R)h = (\psi\beta_hC + (B/R)\alpha) - (B/R)\gamma v$, with
+$\psi\beta_hC>0$ and $B\ge0$, lies in the cone spanned by $1$ and $-v$ with a positive weight on $1$, so $D_0\ne0$ and
+$\arg D_0\in(\arg v - \pi,\,0]$. For $c\in[0,1)$ let $\delta_c = \arg(1-ce^{-i\omega})\in[0,\pi/2)$, which increases
+with $c$. Then $\arg T = \delta_\beta+\delta_{a_1}\in(0,\pi)$ and, since $Rz-1 = Rz(1-R^{-1}z^{-1})$,
+$\arg v = \omega + \delta_{1/R} + \delta_{a_1}$, which lies in $(0,\pi)$ because $\Im v>0$. Therefore
+\[
+\arg q = \arg T - \arg D_0\in\big[\delta_\beta+\delta_{a_1},\ \pi-\omega-(\delta_{1/R}-\delta_\beta)\big)
+\subseteq\big(0,\pi-\omega\big),
+\]
+using $\delta_\beta\le\delta_{1/R}$, which is $\beta\le1/R$. So $\Im q(e^{i\omega})>0$.
+
+\emph{Step 3 (the ends and the winding).} At $z=\pm1$, $v$ is real and $v<\varepsilon_i$ for all $i$, so $M$ is a
+weighted harmonic mean of the negative numbers $v-\varepsilon_i$ and $h = v-M\in[\min_i\varepsilon_i,\max_i
+\varepsilon_i]$; hence $D_0(\pm1)>0$, $q(-1) = T(-1)/D_0(-1) = (1+\beta)(1+a_1)/D_0(-1)>0$, and $b(1) = -u(1)D_0(1)>0$
+because $u(1)<0$. By Lemma~\ref{lem:closed}, $\wind u = 0$. On $(0,\pi)$, $\Im D_0 = -(B/R)\gamma\Im v\le0$, and if
+$\Im D_0 = 0$ then $D_0 = \psi\beta_hC+(B/R)\alpha>0$; by conjugate symmetry $D_0$ never takes a value in
+$(-\infty,0]$ on the circle, so $\wind D_0 = 0$ and $\wind b = \wind u + \wind D_0 = 0$. Together with
+Lemma~\ref{lem:closed}, Assumption~A holds, and Theorem~\ref{thm:phase} applies.
+\end{proof}
+
+With one type, Theorem~\ref{thm:noredist} says that in a representative-agent economy with wealth in utility
+\cite{ms2021} the frequency-zero threshold is exact for every slope of the Phillips curve. With many types it allows
+arbitrary heterogeneity in wealth, consumption and the curvature of wealth demand, as long as the real rate does not
+move interest income between groups with different curvatures. A random sample of $2{,}000$ economies with one to five
+types and elasticities from $0.1$ to $5$ satisfies all its conclusions (Appendix~\ref{app:comp}). The sign $B\ge0$ is
+used in Steps 2 and 3.
+
+\begin{proposition}[Two types: one statistic]\label{prop:twotypes}
+Assume (W) with two types, $\varepsilon_1>\varepsilon_2$, $B\ge0$, $\beta\le1/R$ and $\tilde\beta>-1$ (which holds for
+every $\psi<(1+a_1)/(\beta_hr)$). Let $\Delta = d_1(\varepsilon_1-\varepsilon_2)$, $\bar\varepsilon = s_1\varepsilon_2
++ s_2\varepsilon_1$, $\hat\varepsilon = s_1\varepsilon_1+s_2\varepsilon_2$, $K = \psi\beta_hC + (B/R)\hat\varepsilon$
+and $L = \psi\beta_hC\bar\varepsilon + (B/R)\varepsilon_1\varepsilon_2$. Then $w/u = \Delta/(v-\bar\varepsilon)$ and
+\[
+\frac1q = U - \Delta V,\qquad U = \frac{D_0}{T},\qquad V = \frac{z-\tilde\beta}{T\,(v-\bar\varepsilon)},
+\]
+where $U$ and $V$ do not depend on the holdings for given $B$.
+\begin{enumerate}
+\item[(i)] Assumption~A holds if and only if $\Delta\in(\Delta_1,\Delta_\pi)$, where $\Delta_1 = -(L-K\varepsilon_0)/
+(1-\tilde\beta)<0$ and $\Delta_\pi = (K(1+R)(1+a_1)+L)/(1+\tilde\beta)>0$. For $\Delta\ge\Delta_\pi$ (and
+$\Delta>\Delta_1$), $b(1)>0\ge b(-1)$.
+\item[(ii)] Condition~P holds if and only if $\Delta\in[\Delta_-,\Delta_+]$, where $\Delta_- = \sup\{\Im U/\Im V:
+\Im V>0\}<0$ and $\Delta_+ = \inf\{\Im U/\Im V:\Im V<0\}>0$ (with $\sup\emptyset=-\infty$, $\inf\emptyset=+\infty$),
+the bounds being taken over $\omega\in(0,\pi)$.
+\item[(iii)] If $B=0$, then $1/q = \psi\,[\beta_hC/T - (\Delta/\psi)(z-\tilde\beta)/(T(v-\bar\varepsilon))]$, so the
+map of winding numbers in $(\phi,\psi\kappa)$ depends on holdings and on $\psi$ only through $\Delta/\psi$ and
+$\tilde\beta$, and $\tilde\beta$ moves with $\psi$ only at order $r$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $d_2 = -d_1$, $w = d_1(\varepsilon_1-\varepsilon_2)/[(v-\varepsilon_1)(v-\varepsilon_2)]$ and
+$u = (v-\bar\varepsilon)/[(v-\varepsilon_1)(v-\varepsilon_2)]$, which gives $w/u$; dividing
+$b = -uD_0 + (z-\tilde\beta)w$ by $-Tu = (1-\beta z^{-1})a$ gives $1/q$. $D_0$ depends on the holdings only through
+$B$ and $C$.
+
+(i) Using $u^{-1} = (v-\varepsilon_1)(v-\varepsilon_2)/(v-\bar\varepsilon)$, $(v-\bar\varepsilon)D_0 = Kv - L$, and
+with $zv = (Rz-1)(z-a_1)$,
+\[
+z(v-\varepsilon_1)(v-\varepsilon_2)\,b = Q(z) := (\Delta-KR)z^2 + \big(K(1+Ra_1) + L - \Delta\tilde\beta\big)z - Ka_1 .
+\]
+The factors $v-\varepsilon_i$ have winding zero (Lemma~\ref{lem:closed}), so $\wind b = N-1$, where $N$ is the number
+of roots of $Q$ in the open disc, provided $Q$ has none on the circle. We have $K>0$, $Q(0) = -Ka_1<0$,
+$Q(1) = \Delta(1-\tilde\beta) - K\varepsilon_0 + L$ and $Q(-1) = \Delta(1+\tilde\beta) - K(1+R)(1+a_1) - L$. Also
+$\tilde\beta = a_1 - \psi\beta_hr<1$, and $L - K\varepsilon_0 = \psi\beta_hC(\bar\varepsilon-\varepsilon_0) +
+(B/R)(\varepsilon_1\varepsilon_2 - \varepsilon_0\hat\varepsilon)>0$ because both curvatures exceed $\varepsilon_0$;
+so $\Delta_1<0<\Delta_\pi$. Since $(v(\pm1)-\varepsilon_1)(v(\pm1)-\varepsilon_2)>0$, $b(1)$ has the sign of $Q(1)$,
+which is positive exactly when $\Delta>\Delta_1$, and $b(-1)$ has the sign of $-Q(-1)$. Suppose $\Delta>\Delta_1$.
+Then $Q$ has a root in $(0,1)$. If $\Delta<KR$, $Q$ is concave with $Q(1)>0$, so the other root exceeds $1$, and
+$Q(-1)\le2Q(0)-Q(1)<0$; if $\Delta = KR$, $Q$ is linear; if $\Delta>KR$, the other root is below $-1$ when $Q(-1)<0$
+and in $(-1,0)$ when $Q(-1)>0$. In all cases $N=1$ and no root lies on the circle exactly when $Q(-1)<0$, that is
+$\Delta<\Delta_\pi$. If $\Delta\le\Delta_1$, $b(1)\le0$. This proves (i).
+
+(ii) Wherever $q\ne0$, $\Im q\ge0$ is equivalent to $\Im(1/q)\le0$, that is $\Im U - \Delta\Im V\le0$; where $q=0$,
+Condition~P holds trivially. At $\Delta = 0$ the economy satisfies Theorem~\ref{thm:noredist}, so $\Im U<0$ on
+$(0,\pi)$. The set of $\Delta$ that satisfy the inequality at every $\omega$ is therefore $[\Delta_-,\Delta_+]$. To
+see that $\Delta_-<0<\Delta_+$: by the phase bounds of Theorem~\ref{thm:noredist}, $\Im q/\sin\omega$ is bounded below
+by a positive constant at $\Delta=0$: $\Im q = |q|\sin(\arg q)$ with $|q|$ bounded below, and since $\arg q$
+lies between the two bounds of that theorem, $\sin(\arg q)$ is at least the smaller of their sines, each of which is
+of order $\sin\omega$ at both ends of $(0,\pi)$ (for instance $\sin\delta_c\ge c\sin\omega/(1+c)$). Since
+$\Im U = \Im(1/q) = -\Im q/|q|^2$ and $|q|$ is also bounded above, $\Im U/\sin\omega\le-c$ for some $c>0$; and $|\Im V|/\sin\omega$ is bounded because $V$ is continuously differentiable with real coefficients ($T$ and
+$v-\bar\varepsilon$ do not vanish on the circle). So $|\Im U/\Im V|$ is bounded away from zero.
+
+(iii) At $B=0$, $D_0 = \psi\beta_hC$; factor $\psi$ out of $1/q$. Real points of $\Gamma_\kappa$ and the winding
+numbers depend on $q/\kappa$, which is a function of $\Delta/\psi$, $\tilde\beta$ and $\psi\kappa$.
+\end{proof}
+
+The statistic $\Delta$ is type $1$'s shortfall of bonds relative to its income share, times the difference in the
+curvature of the two types' wealth demand. When $\Delta<0$, the type with the stiffer demand for wealth (larger
+$\varepsilon$) holds more than its share of bonds, and a rise in the real rate moves interest income, net of the tax
+that finances it, towards it and away from the type whose asset demand responds more to the rate. Beyond the bound
+$\Delta_-$ that redistribution breaks Condition~P. Part (iii) shows that low substitution and large gross positions
+act as one statistic. A random sample of $1{,}500$ two-type economies, each tested at four values of $\Delta$, agrees
+with (i) and (ii) in all $4{,}742$ admissible cases (Appendix~\ref{app:comp}).
+
+\begin{proposition}[A counterexample]\label{prop:example}
+Take $R = 401/400$, $\beta = 1/R$, $\beta_h = 99/100$, $\psi = 1/2$, two types of mass $1/2$ with equal income shares,
+curvatures $\varepsilon = (1/20,\ 1/500)$ and assets $A = (7,-3)$, so that $B=2$ and consumption is $(407/400,
+397/400)$. Then:
+\begin{enumerate}
+\item[(i)] Assumption~A holds: $\wind b = 0$, $b(1) = 121.91$, $b(-1) = 0.1515$; also $a(1) = 1.9744$,
+$q(-1) = 6.540>0$ and $q'(1) = 0.0219>0$. Condition~P fails: $\Delta = -0.12$ lies below $\Delta_- = -0.0361$, and
+$\min_{(0,\pi)}\Im q/\sin\omega = -0.0944$, at $\omega = 0.206$.
+\item[(ii)] At $\kappa = 1/20$, $\phi^* = 0.99919$ (and $0.99918$ with $B/(Y-T) = 2$ in place of $a(1)$). The winding
+number of $\theta$ is $-1$ at $\phi=1/2$, $0$ at $\phi = 6/5$, $-2$ at $\phi = 3/2$, $2$ and $3$, and $0$ at $\phi =
+5$, $10$, $20$ and $40$ (Table~\ref{tab:example}). Besides $\phi^*$ and $\phi_\pi<-1$, the curve $\Gamma_{1/20}$ has exactly two real points,
+$1.23309$ and $4.18630$ (rounded), so the winding number is $-2$ for every $\phi$ between them, in particular on
+$[1.2331,\,4.1862]$.
+\item[(iii)] At $\kappa = 31/5000$, $\phi^* = 0.99349$; the winding number is $-1$ at $\phi=1/2$, $0$ at $6/5$ and
+$3/2$, $-2$ at $2$, $3$, $5$, $10$ and $20$, and $0$ at $40$; $\Gamma_{31/5000}$ has exactly two real points besides $\phi^*$ and $\phi_\pi$, $1.53864$ and
+$36.4006$, and the winding number is $-2$ between them, in particular on $[1.5387,\,36.40]$.
+\item[(iv)] The formula is exact at every $\kappa>\bar\kappa = 0.0944$.
+\end{enumerate}
+For $\phi$ in the intervals of (ii) and (iii) the formula predicts determinacy, but $\mathcal H$ has a kernel of
+dimension at least two for every compact correction: there are at least two independent bounded solutions without
+shocks.
+\end{proposition}
+
+\begin{proof}
+All symbols are rational functions with rational coefficients (Lemma~\ref{lem:closed}). The winding number of a
+rational function on the circle is the number of its zeros minus the number of its poles in the open disc. These were
+counted exactly for $b$ and for $\theta$ at each listed $(\phi,\kappa)$, by mapping the disc to the left half-plane
+with $z = (1+x)/(1-x)$ and applying a Routh array over the rationals; no singular case arose, which also certifies that
+no zero or pole lies on the circle. Two further counts agree in every case: the roots of numerator and denominator
+computed with $60$ significant digits, which lie at least $4.6\times10^{-4}$ from the circle, and the change of the
+argument of $\theta$ on $400{,}001$ points of the circle. By Lemma~\ref{lem:factor} the real points of $\Gamma_\kappa$ other than $\phi^*$ and $\phi_\pi$ correspond to the
+zeros in $(0,\pi)$ of $\kappa\sin\omega + \Im q(e^{i\omega})$. Write $q=n/d$ with polynomials $n,d$ with rational
+coefficients. Then $F(z) = \kappa(z-z^{-1})d(z)d(z^{-1}) + n(z)d(z^{-1}) - n(z^{-1})d(z)$ equals
+$2i|d|^2[\kappa\sin\omega+\Im q]$ at $z=e^{i\omega}$ and satisfies $F(z^{-1})=-F(z)$, so
+$F(e^{i\omega}) = 2i\sin\omega\,G(\cos\omega)$ for a polynomial $G$ with rational coefficients (write
+$\sin k\omega = \sin\omega\,U_{k-1}(\cos\omega)$ with Chebyshev polynomials $U$). At both values of $\kappa$, a Sturm
+count in rational arithmetic shows that $G$ has exactly two roots in $(-1,1)$, both simple, so $\Gamma_\kappa$ has
+exactly two real points besides $\phi^*$ and $\phi_\pi$; their values are computed from isolating intervals of width
+$10^{-14}$. The winding number is constant between consecutive real points. It is $-2$, in exact arithmetic, at both
+ends of each closed interval stated in (ii) and (iii), and $0$ at $6/5$ and $5$ (for $\kappa=1/20$) and at $3/2$ and
+$40$ (for $\kappa=31/5000$); so each closed interval lies between the two interior real points, and the winding number
+is $-2$ on it. Part (iv) is Corollary~\ref{cor:steep}(i), with $\bar\kappa$ computed on a grid of
+$2\times10^6$ frequencies. The bounds $\Delta_\pm$ are computed from Proposition~\ref{prop:twotypes} on that grid. The last statement
+is the Fredholm index $-\wind\theta = 2$ (Section~\ref{sec:setting}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Winding number of $\theta_{\phi,\kappa}$ in the example of Proposition~\ref{prop:example}: zeros and poles
+of $\theta$ in the open unit disc, counted exactly. The threshold is $\phi^*=0.99919$ at $\kappa=1/20$ and
+$\phi^*=0.99349$ at $\kappa=31/5000$, so the formula predicts determinacy for every $\phi\ge6/5$.}\label{tab:example}
+\begin{tabular}{rcccccc}
+\toprule
+ & \multicolumn{3}{c}{$\kappa=1/20$} & \multicolumn{3}{c}{$\kappa=31/5000$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$\phi$ & zeros & poles & winding & zeros & poles & winding\\
+\midrule
+$1/2$ & 2 & 3 & $-1$ & 2 & 3 & $-1$\\
+$6/5$ & 3 & 3 & $0$ & 3 & 3 & $0$\\
+$3/2$ & 1 & 3 & $-2$ & 3 & 3 & $0$\\
+$2$ & 1 & 3 & $-2$ & 1 & 3 & $-2$\\
+$3$ & 1 & 3 & $-2$ & 1 & 3 & $-2$\\
+$5$ & 3 & 3 & $0$ & 1 & 3 & $-2$\\
+$10$ & 3 & 3 & $0$ & 1 & 3 & $-2$\\
+$20$ & 3 & 3 & $0$ & 1 & 3 & $-2$\\
+$40$ & 3 & 3 & $0$ & 3 & 3 & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:example} lists the exact counts. The number of real points of $\Gamma_\kappa$ and the windings at
+rational coefficients are exact; the values of the real points are given to the digits shown, and $\bar\kappa$ and
+$\Delta_\pm$ are computed on a grid. Because the winding number is an integer and $\theta$ is
+bounded away from zero on the circle at these coefficients, the conclusion holds in an open set of parameters around
+the example.
+
+\textbf{Mechanism and magnitudes.} The second type has a nearly flat demand for wealth ($\varepsilon = 1/500$) and
+is in debt; the first holds the bonds and the debt of the second, and its demand for wealth is stiff. A rise in the
+real rate moves interest income from the second type to the first, net of the tax that pays for the higher interest
+on public debt, and the first type barely changes its saving in response. Condition~P fails at business-cycle
+frequencies (around $\omega = 0.2$, a cycle of about $30$ quarters), not at frequency zero: $q'(1)>0$, so the test of
+Proposition~\ref{prop:fail}(i) is silent, and the formula fails through an interior crossing, as in
+Proposition~\ref{prop:fail}(ii). The zeros of $\theta$ that leave the disc at $\phi = 1.2331$ lie at modulus $1.0107$
+and angles $\pm0.132$ when $\phi = 3/2$ and $\kappa = 1/20$, so they are close to the circle and correspond to slow
+oscillations. The economy is not extreme in the dimensions that ARS's formula uses: $\kappa$ and $\phi$ are in the
+usual range, a permanent rise of one basis point in the quarterly rate raises asset demand net of the fiscal effect by
+$0.012$ quarters of income ($b(1)\times10^{-4}$), and income risk plays no role.
+
+\section{Discussion}\label{sec:discussion}
+
+\textbf{What is shown.} A condition on one function of frequency, Condition~P, makes the frequency-zero threshold
+exact for every slope of the Phillips curve; a sector condition makes the same conclusion hold with less, and without
+any condition on the phase the threshold is exact for slopes above $\bar\kappa$. In the Bewley model with
+income-proportional risk and borrowing limits and log utility, with bonds in zero net supply, the threshold is exact
+whenever the natural-rate block is well posed. In multi-type economies with wealth in utility it is exact when the
+real rate redistributes no interest income across curvature groups, and an explicit economy with acyclical risk and a
+common discount factor shows that such redistribution can make coefficients above the threshold indeterminate.
+
+\textbf{What is not shown.} The results are local and use the winding-number criterion; for winding number zero they
+give index zero, as in ARS, and not a separate proof of invertibility. The counterexample is in an economy with wealth
+in utility, not in the Bewley economy of ARS, so the conjecture of ARS for that economy is neither proved nor refuted
+here. Corollary~\ref{cor:zeronet} covers only zero net supply; for positive net supply, a borrowing limit fixed in
+levels, cyclical income risk or several assets, the identity of Theorem~\ref{thm:homothetic} is not exact or does not
+settle Condition~P, and whether the threshold is exact at realistic calibrations of the standard model remains a
+computed question. Theorem~\ref{thm:noredist} is proved for the fiscal rule of \cite{amrs2025}. The conditions are
+sufficient; Proposition~\ref{prop:fail} gives failures only under its genericity conditions.
+
+\textbf{What it means for practice.} When the frequency-zero threshold is used to set or describe a rule, the
+check that matters is the phase of $a/b$ over business-cycle frequencies, or the bound $\bar\kappa$; both are
+computed from the same Jacobians that the threshold uses. The channel to watch is the redistribution of interest income
+between households whose asset demands respond differently to the rate, which a one-equation aggregate Euler equation
+does not contain.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.3
+(OpenAI) and Claude Fable~5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the
+problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under
+that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations
+and to draft the text. The author has read the statements of the results and followed the overall structure of the
+proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI
+system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is
+responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved in the text:} Lemmas~\ref{lem:factor} and~\ref{lem:closed},
+Theorems~\ref{thm:phase}--\ref{thm:noredist}, Corollaries~\ref{cor:steep} and~\ref{cor:zeronet}, and
+Propositions~\ref{prop:fail} and~\ref{prop:twotypes}. Theorem~\ref{thm:homothetic} rests on the standing assumptions
+of Setting (H): a unique optimal plan characterized by its optimality conditions, and quasi-Toeplitz Jacobians.
+\emph{Proved by exact computation:} the winding numbers of Proposition~\ref{prop:example} at the listed coefficients,
+the number of real points of $\Gamma_\kappa$ and the closed intervals of winding number $-2$ in its parts (ii) and
+(iii). \emph{Computed numerically:} the values of the interval endpoints (from exact isolating intervals), and, on a
+grid, $\bar\kappa$, $\Delta_\pm$ and the minimum of $\Im q/\sin\omega$ in Proposition~\ref{prop:example}. \emph{Checked numerically:} the closed forms of Lemma~\ref{lem:closed} against a
+time-domain solution; Theorem~\ref{thm:homothetic} in a Bewley block on a grid; Theorem~\ref{thm:phase},
+Corollary~\ref{cor:steep}(ii), Proposition~\ref{prop:fail}(i), Theorem~\ref{thm:noredist} and
+Proposition~\ref{prop:twotypes} on random examples. \emph{Taken from the literature:} the winding-number criterion and
+the Fredholm theory of Toeplitz operators \cite{ars2023,amrs2025,gf1974,bs2006}, and the quasi-Toeplitz property of
+heterogeneous-agent Jacobians \cite{amrs2025}. Lemma~\ref{lem:factor} is Lemma~1 and Proposition~4(1) of
+\cite{atashbar2026}.
+
+\textbf{Limits:} They are stated in Section~\ref{sec:discussion}. In short: the analysis is local; winding number zero
+is identified with determinacy as in ARS; the counterexample is in an economy with wealth in utility, not in the
+standard Bewley economy; the positive Bewley result needs log utility, zero net supply, acyclical income risk and a
+borrowing limit proportional to income.
+
+{\sloppy\textbf{Programs and saved outputs:} The folder \texttt{code} holds seven Python programs (numpy, sympy,
+mpmath), and \texttt{results} their saved outputs; \texttt{code/README.md} gives the command and the run time of each.
+\texttt{wiu\_model.py} defines the closed forms of Lemma~\ref{lem:closed}, a time-domain solver and the exact
+root count; \texttt{check\_closed\_forms.py} compares the two; \texttt{counterexample\_exact.py} gives the exact
+windings and the values in Proposition~\ref{prop:example}(i)--(iii); \texttt{counterexample\_map.py} locates the real
+points of $\Gamma_\kappa$ on a grid and gives $\bar\kappa$, $\Delta$ and $\Delta_\pm$; \texttt{real\_points\_exact.py}
+counts the real points exactly and computes the windings at the ends of the intervals; \texttt{check\_theorems\_random.py} runs the random
+tests; \texttt{bewley\_homothetic.py} checks Theorem~\ref{thm:homothetic}. Appendix~\ref{app:comp} describes
+each computation.\par}
+
+\begin{thebibliography}{99}
+\bibitem{ab2026} S. Acharya and J. Benhabib, Self-fulfilling fluctuations in HANK economies, \emph{American Economic
+Review} 116(7) (2026), 2542--2573.
+\bibitem{ad2020} S. Acharya and K. Dogra, Understanding HANK: insights from a PRANK, \emph{Econometrica} 88(3) (2020),
+1113--1158.
+\bibitem{alw2024} G.-M. Angeletos, C. Lian and C. K. Wolf, Can deficits finance themselves?, \emph{Econometrica} 92(5)
+(2024), 1351--1390.
+\bibitem{alw2024b} G.-M. Angeletos, C. Lian and C. K. Wolf, Deficits and inflation: HANK meets FTPL, NBER Working Paper
+33102 (2024).
+\bibitem{atashbar2026} T. Atashbar, Too hawkish to exist: an upper bound on the Taylor coefficient in HANK models,
+version 1.1 (2026), Zenodo, \url{https://doi.org/10.5281/zenodo.24953819}.
+\bibitem{auclert2019} A. Auclert, Monetary policy and the redistribution channel, \emph{American Economic Review} 109(6)
+(2019), 2333--2367.
+\bibitem{abrs2021} A. Auclert, B. Bard\'oczy, M. Rognlie and L. Straub, Using the sequence-space Jacobian to solve and
+estimate heterogeneous-agent models, \emph{Econometrica} 89(5) (2021), 2375--2408.
+\bibitem{amrs2025} A. Auclert, E. Majic, M. Rognlie and L. Straub, Determinacy and large-scale solutions in the sequence
+space, working paper, December 2025.
+\bibitem{ars2023} A. Auclert, M. Rognlie and L. Straub, Determinacy and existence in the sequence space, working paper,
+June 2023.
+\bibitem{ars2024} A. Auclert, M. Rognlie and L. Straub, The intertemporal Keynesian cross, \emph{Journal of Political
+Economy} 132(12) (2024), 4068--4121.
+\bibitem{bilbiie2008} F. O. Bilbiie, Limited asset markets participation, monetary policy and (inverted) aggregate
+demand logic, \emph{Journal of Economic Theory} 140(1) (2008), 162--196.
+\bibitem{bilbiie2025} F. O. Bilbiie, Monetary policy and heterogeneity: an analytical framework, \emph{Review of
+Economic Studies} 92(4) (2025), 2398--2436.
+\bibitem{bs2006} A. B\"ottcher and B. Silbermann, \emph{Analysis of Toeplitz Operators}, 2nd ed., Springer, Berlin,
+2006.
+\bibitem{glv2004} J. Gal\'i, J. D. L\'opez-Salido and J. Vall\'es, Rule-of-thumb consumers and the design of interest
+rate rules, \emph{Journal of Money, Credit and Banking} 36(4) (2004), 739--763.
+\bibitem{gf1974} I. C. Gohberg and I. A. Feldman, \emph{Convolution Equations and Projection Methods for Their
+Solution}, Translations of Mathematical Monographs 41, American Mathematical Society, Providence, 1974.
+\bibitem{hagedorn2016} M. Hagedorn, A demand theory of the price level, CEPR Discussion Paper 11364 (2016, revised
+2020).
+\bibitem{hagedorn2023} M. Hagedorn, Local determinacy in incomplete-markets models, CEPR Discussion Paper 18642 (2023).
+\bibitem{loisel2026} O. Loisel, New principles for stabilization policy, working paper, November 2026,
+\url{https://olivierloisel.com/research/NPSP.pdf}.
+\bibitem{ms2021} P. Michaillat and E. Saez, Resolving New Keynesian anomalies with wealth in the utility function,
+\emph{Review of Economics and Statistics} 103(2) (2021), 197--215.
+\bibitem{msz2026} D. Murakami, I. Shchapov and Y. Zhang, Global determinacy according to HANK, Bank of England Staff Working Paper
+1,220 (2026).
+\bibitem{onatski2006} A. Onatski, Winding number criterion for existence and uniqueness of equilibrium in linear
+rational expectations models, \emph{Journal of Economic Dynamics and Control} 30(2) (2006), 323--345.
+\bibitem{rr2025} L. Rachel and M. O. Ravn, Brothers in arms: monetary-fiscal interactions without Ricardian
+equivalence, CEPR Discussion Paper 20445 (2025).
+\bibitem{rs2021} M. O. Ravn and V. Sterk, Macroeconomic fluctuations with HANK \& SAM: an analytical approach,
+\emph{Journal of the European Economic Association} 19(2) (2021), 1162--1202.
+\bibitem{werning2015} I. Werning, Incomplete markets and aggregate demand, NBER Working Paper 21448 (2015).
+\end{thebibliography}
+
+\appendix
+\section{Computations}\label{app:comp}
+
+All programs are in the folder \texttt{code} and their outputs in \texttt{results}; each was run twice with the same
+output.
+
+\textbf{Closed forms of Lemma~\ref{lem:closed}.} \texttt{check\_closed\_forms.py} solves the linear model of each type
+on a horizon of $1{,}600$ periods (Euler equations, budgets, zero initial asset deviation and a zero terminal asset
+deviation), takes the middle column of the aggregate Jacobians with respect to after-tax income and to the ex-ante
+rate, and evaluates the truncated symbols (leads and lags up to $700$) at $401$ frequencies in $[0,\pi]$. It compares
+them with the closed forms in the example of Proposition~\ref{prop:example} and in $12$ random economies with one to
+three types (elasticities of intertemporal substitution between $0.25$ and $2$, assets between $-3$ and $8$,
+curvatures between $0.003$ and $0.3$). The largest relative error is $8.2\times10^{-13}$.
+
+\textbf{Exact windings.} \texttt{counterexample\_exact.py} builds $a$, $b$ and $\theta_{\phi,\kappa}$ as rational
+functions with rational coefficients (sympy), writes $\theta$ as a ratio of polynomials, removes factors $z^k$, maps
+the disc onto the left half-plane by $z=(1+x)/(1-x)$ and counts left half-plane roots with a Routh array in exact
+rational arithmetic. A zero in the first column of the array, which would signal a root on the boundary or a singular
+case, did not occur. For $b$ the counts are two zeros and two poles in the disc. The program also computes the roots
+with $60$ significant digits (mpmath) and the change of argument of $\theta$ on $400{,}001$ points of the circle; all
+three counts agree at every listed coefficient.
+
+\textbf{Real points of $\Gamma_\kappa$ and bounds.} \texttt{counterexample\_map.py} evaluates $q$ on $2\times10^6$
+frequencies in $(0,\pi)$, locates the sign changes of $\kappa\sin\omega+\Im q$ and interpolates linearly; at
+$\kappa=1/20$ they are at $\omega=0.0865$ and $0.3291$, at $\kappa=31/5000$ at $0.0410$ and $0.3809$. It also computes
+$\bar\kappa$, $\Delta = -0.12$, the interval $(\Delta_1,\Delta_\pi) = (-1.4977,\,1.1073)$ of
+Proposition~\ref{prop:twotypes}(i), the interval $[\Delta_-,\Delta_+] = [-0.0361,\,0.7378]$ of part (ii), and checks
+the identity $1/q = U-\Delta V$ (largest error $4\times10^{-11}$). \texttt{real\_points\_exact.py} forms the polynomial
+$G$ of the proof of Proposition~\ref{prop:example} in rational arithmetic, counts its roots in $(-1,1)$ with Sturm
+sequences (two at each $\kappa$, simple, none at $\pm1$), isolates them in intervals of width $10^{-14}$, and computes
+the exact windings at $\phi = 6/5$, $1.2331$, $4.1862$ and $5$ ($\kappa=1/20$) and at $\phi=3/2$, $1.5387$, $36.40$ and
+$40$ ($\kappa=31/5000$): $0,-2,-2,0$ in both cases.
+
+\textbf{Theorem~\ref{thm:homothetic}.} \texttt{bewley\_homothetic.py} solves a Bewley household block with three
+income states ($e\propto(0.6,1,1.4)$, normalized to mean one; transition probabilities $0.9$ on the diagonal), a zero
+borrowing limit, $\beta_h = 0.97$, $R = 1.01$, by the endogenous grid method on grids of $200$, $400$ and $800$ points
+up to $60$ times mean income, with a lottery for the distribution. Jacobians with respect to $Z$, $R^E$ and $R^B$ at
+date $150$ of a $300$-period path are central finite differences (step $10^{-5}$) of full nonlinear transition paths.
+Table~\ref{tab:bewley} reports the largest gap between the two sides of the identity over the coefficients with
+$|k|\le100$, and, as a control, the gap when the weight $\rho$ on $e$ is replaced by one, which is wrong unless
+$\rho=1$.
+
+\begin{table}[h]
+\centering
+\caption{Check of Theorem~\ref{thm:homothetic} in a Bewley block. Largest coefficients of $a$ are about $0.47$
+($\rho=2$) and $0.41$ ($\rho=1$).}\label{tab:bewley}
+\begin{tabular}{rrrrr}
+\toprule
+$\rho$ & grid points & $A$ & largest gap & control \\
+\midrule
+$2$ & $200$ & $1.5427$ & $1.4\times10^{-4}$ & $0.259$\\
+$2$ & $400$ & $1.5407$ & $5.5\times10^{-5}$ & $0.259$\\
+$2$ & $800$ & $1.5401$ & $2.9\times10^{-5}$ & $0.259$\\
+$1$ & $200$ & $0.3715$ & $1.1\times10^{-4}$ & --\\
+$1$ & $400$ & $0.3710$ & $1.6\times10^{-5}$ & --\\
+$1$ & $800$ & $0.3708$ & $9.5\times10^{-6}$ & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Random tests.} \texttt{check\_theorems\_random.py} draws rational symbols $a$ and $b$ with real coefficients and
+prescribed zeros and poles (so that $\wind b=0$), and $\beta\in(0.9,0.999)$. Among $400$ draws, $106$ satisfy
+Condition~P and $q(-1)\ge0$; at three slopes and three coefficients each, the winding number computed by following the
+argument on $20{,}001$ points agrees with Theorem~\ref{thm:phase} in all $670$ admissible cases. Among $3{,}000$ further
+draws, $755$ satisfy the sector condition of Corollary~\ref{cor:steep}(ii) and $q(-1)\ge0$, $332$ of them without
+Condition~P; the formula is exact in all $9{,}979$ checks at four slopes and five coefficients. In the $1{,}490$ draws
+with $q'(1)<0$, at $\kappa=-q'(1)/2$, the winding number just below $\phi^*$ minus that just above is $+1$ in every
+case, as Proposition~\ref{prop:fail}(i) states. The program then draws $2{,}000$ economies of Setting (W) without
+redistribution (one to five types, $\psi$ between $0.1$ and $5$, $\beta\in[0.95/R,1/R]$); all satisfy the conclusions of
+Theorem~\ref{thm:noredist}. Finally it draws $1{,}500$ two-type economies and four values of $\Delta$ each; in all
+$4{,}742$ admissible cases the classification by Proposition~\ref{prop:twotypes}(i) and (ii) agrees with a direct
+computation of $\wind b$, $b(1)$ and the sign of $\Im q$.
+
+\end{document}

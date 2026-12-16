@@ -1,0 +1,27 @@
+B = 2  consumption = ['407/400', '397/400']
+a(1) = 1.974392   b(1) = 121.9123   b(-1) = 0.151542   a(-1) = 0.496160
+q(1) = 4.038697e-05   q(-1) = 6.540005
+wind b (exact) = 0   (zeros, poles) in disc: (2, 2)
+wind a (exact) = 0
+min Im q/sin w = -0.094382 at w = 0.2062;  kappa_bar (sup of -Im q/sin w) = 0.094382
+q'(1) = 0.021886
+kappa=1/20: phi* = 0.999192 (a(1) version), 0.999182 (B/(Y-T) version)
+kappa=31/5000: phi* = 0.993486 (a(1) version), 0.993401 (B/(Y-T) version)
+kappa=0.0500 phi= 0.50: zeros in disc=2 poles in disc=3 wind exact=-1  roots=-1  phase=-1  min | |root|-1 | = 2.49e-03  nearest outside: []
+kappa=0.0500 phi= 1.20: zeros in disc=3 poles in disc=3 wind exact=0  roots=0  phase=0  min | |root|-1 | = 2.15e-03  nearest outside: []
+kappa=0.0500 phi= 1.50: zeros in disc=1 poles in disc=3 wind exact=-2  roots=-2  phase=-2  min | |root|-1 | = 2.49e-03  nearest outside: [(1.010724957801513, -0.1316629949271886), (1.010724957801513, 0.1316629949271886)]
+kappa=0.0500 phi= 2.00: zeros in disc=1 poles in disc=3 wind exact=-2  roots=-2  phase=-2  min | |root|-1 | = 2.49e-03  nearest outside: [(1.015637807990478, -0.18959330883858036), (1.015637807990478, 0.18959330883858036)]
+kappa=0.0500 phi= 3.00: zeros in disc=1 poles in disc=3 wind exact=-2  roots=-2  phase=-2  min | |root|-1 | = 2.49e-03  nearest outside: [(1.011144975104603, -0.2656722595658563), (1.011144975104603, 0.2656722595658563)]
+kappa=0.0500 phi= 5.00: zeros in disc=3 poles in disc=3 wind exact=0  roots=0  phase=0  min | |root|-1 | = 2.49e-03  nearest outside: []
+kappa=0.0500 phi=10.00: zeros in disc=3 poles in disc=3 wind exact=0  roots=0  phase=0  min | |root|-1 | = 2.49e-03  nearest outside: []
+kappa=0.0500 phi=20.00: zeros in disc=3 poles in disc=3 wind exact=0  roots=0  phase=0  min | |root|-1 | = 2.49e-03  nearest outside: []
+kappa=0.0500 phi=40.00: zeros in disc=3 poles in disc=3 wind exact=0  roots=0  phase=0  min | |root|-1 | = 2.49e-03  nearest outside: []
+kappa=0.0062 phi= 0.50: zeros in disc=2 poles in disc=3 wind exact=-1  roots=-1  phase=-1  min | |root|-1 | = 2.49e-03  nearest outside: [(1.0271173530023894, 0.0)]
+kappa=0.0062 phi= 1.20: zeros in disc=3 poles in disc=3 wind exact=0  roots=0  phase=0  min | |root|-1 | = 2.49e-03  nearest outside: []
+kappa=0.0062 phi= 1.50: zeros in disc=3 poles in disc=3 wind exact=0  roots=0  phase=0  min | |root|-1 | = 4.57e-04  nearest outside: []
+kappa=0.0062 phi= 2.00: zeros in disc=1 poles in disc=3 wind exact=-2  roots=-2  phase=-2  min | |root|-1 | = 2.49e-03  nearest outside: [(1.0052439113624887, -0.05662879066891659), (1.0052439113624887, 0.05662879066891659)]
+kappa=0.0062 phi= 3.00: zeros in disc=1 poles in disc=3 wind exact=-2  roots=-2  phase=-2  min | |root|-1 | = 2.49e-03  nearest outside: [(1.0150081339430181, -0.08287049885156776), (1.0150081339430181, 0.08287049885156776)]
+kappa=0.0062 phi= 5.00: zeros in disc=1 poles in disc=3 wind exact=-2  roots=-2  phase=-2  min | |root|-1 | = 2.49e-03  nearest outside: [(1.0264614775978511, -0.12497125334167296), (1.0264614775978511, 0.12497125334167296)]
+kappa=0.0062 phi=10.00: zeros in disc=1 poles in disc=3 wind exact=-2  roots=-2  phase=-2  min | |root|-1 | = 2.49e-03  nearest outside: [(1.031504371426691, -0.1971779636298345), (1.031504371426691, 0.1971779636298345)]
+kappa=0.0062 phi=20.00: zeros in disc=1 poles in disc=3 wind exact=-2  roots=-2  phase=-2  min | |root|-1 | = 2.49e-03  nearest outside: [(1.022702649868783, -0.2862493564499679), (1.022702649868783, 0.2862493564499679)]
+kappa=0.0062 phi=40.00: zeros in disc=3 poles in disc=3 wind exact=0  roots=0  phase=0  min | |root|-1 | = 2.49e-03  nearest outside: []

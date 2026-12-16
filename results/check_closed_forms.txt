@@ -1,0 +1,14 @@
+types=2  rel.err a=8.20e-13  a_r=3.02e-13
+types=3  rel.err a=1.13e-15  a_r=1.74e-15
+types=1  rel.err a=7.37e-16  a_r=1.11e-15
+types=2  rel.err a=1.54e-15  a_r=7.26e-16
+types=1  rel.err a=9.10e-16  a_r=7.35e-16
+types=2  rel.err a=1.38e-15  a_r=1.63e-15
+types=2  rel.err a=3.58e-15  a_r=2.74e-15
+types=2  rel.err a=1.06e-15  a_r=1.21e-15
+types=2  rel.err a=2.66e-15  a_r=4.27e-15
+types=1  rel.err a=1.90e-15  a_r=1.69e-15
+types=2  rel.err a=9.56e-16  a_r=7.71e-16
+types=3  rel.err a=1.10e-15  a_r=1.46e-15
+types=3  rel.err a=6.81e-16  a_r=8.05e-16
+largest relative error over 13 economies: 8.20e-13
